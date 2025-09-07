@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Research - Virtual Farming</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2L2 7v10l10 5 10-5V7l-10-5zm0 2.24L18.63 7 12 9.76 5.37 7 12 4.24zM4 8.76l8 4.8 8-4.8v7.48l-8 4.8-8-4.8V8.76z"/>
+                </svg>
+                <span class="logo-text">Virtual Farming</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="research.html" class="nav-link">Research </a></li>
+                <li><a href="recommendations.html" class="nav-link">Recommendations</a></li>
+                <li><a href="hydroponics-planner.html" class="nav-link">Hydroponics Planner</a></li>
+                <li><a href="about.html" class="nav-link">About Us</a></li>
+            </ul>
+            <button class="mobile-menu-btn" id="mobile-menu-btn"><span>☰</span></button>
+        </div>
+        <div class="mobile-menu" id="mobile-menu">
+            <ul class="mobile-nav-links">
+                <li><a href="index.html" class="mobile-nav-link">Home</a></li>
+                <li><a href="research.html" class="mobile-nav-link">Research </a></li>
+                <li><a href="recommendations.html" class="mobile-nav-link">Recommendations</a></li>
+                <li><a href="hydroponics-planner.html" class="mobile-nav-link">Hydroponics Planner</a></li>
+                <li><a href="about.html" class="mobile-nav-link">About Us</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <section class="page-header section" id="research">
+            <div class="container">
+                <h1 class="page-title">Research </h1>
+                <p class="page-description">
+                    Our comprehensive research explores the impact of community gardens on food security, 
+                    economic development, and environmental sustainability. Below are key findings from 
+                    peer-reviewed studies and expert analyses.
+                </p>
+            </div>
+        </section>
+
+         <style>
+        :root {
+            --primary-color: #2e7d32;
+            --secondary-color: #7cb342;
+            --accent-color: #009688;
+            --light-color: #f1f8e9;
+            --dark-color: #1b5e20;
+            --text-color: #333;
+            --light-text: #666;
+            --card-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: #f9f9f9;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 2.5rem 0;
+            text-align: center;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            box-shadow: var(--card-shadow);
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        h2 {
+            color: var(--primary-color);
+            margin: 2.5rem 0 1.5rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 3px solid var(--secondary-color);
+            font-size: 2.2rem;
+        }
+        
+        h3 {
+            color: var(--dark-color);
+            margin: 1.8rem 0 1rem;
+            font-size: 1.6rem;
+        }
+        
+        h4 {
+            color: var(--accent-color);
+            margin: 1.5rem 0 0.8rem;
+            font-size: 1.3rem;
+        }
+        
+        section {
+            background: white;
+            border-radius: 12px;
+            box-shadow: var(--card-shadow);
+            padding: 2.5rem;
+            margin: 2.5rem 0;
+            transition: transform 0.3s ease;
+        }
+        
+        section:hover {
+            transform: translateY(-5px);
+        }
+        
+        ul, ol {
+            margin-left: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        li {
+            margin-bottom: 0.8rem;
+            position: relative;
+        }
+        
+        p {
+            margin-bottom: 1.2rem;
+            font-size: 1.1rem;
+        }
+        
+        .card {
+            background-color: var(--light-color);
+            border-left: 5px solid var(--secondary-color);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+        }
+        
+        .highlight {
+            background-color: #e8f5e9;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            border: 1px solid var(--secondary-color);
+        }
+        
+        .case-study {
+            margin-bottom: 1.5rem;
+            padding: 1.5rem;
+            background-color: #e0f2f1;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .case-study i {
+            font-size: 1.8rem;
+            color: var(--accent-color);
+        }
+        
+        .case-study a {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+        
+        .case-study a:hover {
+            color: var(--dark-color);
+            text-decoration: underline;
+        }
+        
+        .feature-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+            margin: 1.8rem 0;
+        }
+        
+        .feature-item {
+            background-color: #f1f8e9;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s;
+        }
+        
+        .feature-item:hover {
+            transform: translateY(-8px);
+        }
+        
+        .feature-item i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .impact-card {
+            background: linear-gradient(145deg, #e8f5e9, #c8e6c9);
+            padding: 2rem;
+            border-radius: 12px;
+            height: 100%;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            border: 1px solid #a5d6a7;
+        }
+        
+        .impact-card h4 {
+            color: var(--primary-color);
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .impact-card h4 i {
+            font-size: 1.8rem;
+        }
+        
+        /* Research Studies Section */
+        .studies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .study-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: transform 0.3s ease;
+        }
+        
+        .study-card:hover {
+            transform: translateY(-8px);
+        }
+        
+        .study-header {
+            padding: 1.8rem;
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            color: white;
+        }
+        
+        .study-source {
+            font-size: 1rem;
+            opacity: 0.9;
+            margin-top: 0.8rem;
+        }
+        
+        .study-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        
+        .study-card:nth-child(1) .study-image {
+            background: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.1)), 
+                        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%237cb342" opacity="0.3"/><path d="M30,30 Q50,10 70,30 T90,50 T70,70 T30,70 T10,50 T30,30" fill="none" stroke="%232e7d32" stroke-width="2"/></svg>');
+            background-size: cover;
+        }
+        
+        .study-card:nth-child(2) .study-image {
+            background: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.1)), 
+                        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%23009688" opacity="0.3"/><path d="M10,50 L40,20 L60,40 L90,10" fill="none" stroke="%23007569" stroke-width="2"/><circle cx="50" cy="50" r="15" fill="%23007569" opacity="0.5"/></svg>');
+            background-size: cover;
+        }
+        
+        .study-card:nth-child(3) .study-image {
+            background: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.1)), 
+                        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%231b5e20" opacity="0.3"/><path d="M20,50 Q35,20 50,50 Q65,80 80,50" fill="none" stroke="%231b5e20" stroke-width="2"/><circle cx="30" cy="40" r="5" fill="%231b5e20"/><circle cx="50" cy="30" r="5" fill="%231b5e20"/><circle cx="70" cy="40" r="5" fill="%231b5e20"/></svg>');
+            background-size: cover;
+        }
+        
+        .study-content {
+            padding: 1.8rem;
+        }
+        
+        .study-description {
+            margin-bottom: 1.2rem;
+            font-style: italic;
+            color: var(--light-text);
+        }
+        
+        .study-findings {
+            margin-left: 1.5rem;
+            margin-top: 1.2rem;
+        }
+        
+        .study-findings li {
+            margin-bottom: 0.8rem;
+            position: relative;
+        }
+        
+        .study-findings li:before {
+            content: "•";
+            color: var(--secondary-color);
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-left: -1em;
+        }
+        
+        /* Videos Section */
+        .videos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .video-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+        }
+        
+        .video-title {
+            padding: 1.5rem 1.8rem 0;
+            color: var(--dark-color);
+        }
+        
+        .video-description {
+            padding: 0 1.8rem;
+            margin-top: 0.8rem;
+            color: var(--light-text);
+        }
+        
+        .video-placeholder {
+            height: 200px;
+            background-color: #e0e0e0;
+            margin: 1.5rem;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--light-text);
+            font-weight: bold;
+            background: linear-gradient(rgba(0,0,0,0.05), rgba(0,0,0,0.05)), 
+                        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%23f1f8e9"/><polygon points="40,30 40,70 70,50" fill="%232e7d32"/></svg>');
+            background-size: cover;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .video-placeholder:after {
+            content: "";
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Data Visualization Section */
+        .viz-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .viz-card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: var(--card-shadow);
+        }
+        
+        .viz-card-title {
+            color: var(--dark-color);
+            margin-bottom: 1.8rem;
+            text-align: center;
+            font-size: 1.5rem;
+        }
+        
+        .viz-metrics {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+        
+        .viz-metric {
+            text-align: center;
+            padding: 1.5rem;
+            background: linear-gradient(145deg, #e8f5e9, #c8e6c9);
+            border-radius: 10px;
+            min-width: 140px;
+            flex: 1;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        .viz-label {
+            font-size: 1rem;
+            color: var(--light-text);
+            margin-bottom: 0.8rem;
+        }
+        
+        .viz-value {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 0.8rem;
+        }
+        
+        .viz-icon {
+            width: 32px;
+            height: 32px;
+            color: var(--secondary-color);
+            margin: 0 auto;
+        }
+        
+        footer {
+            background: linear-gradient(135deg, var(--dark-color), var(--primary-color));
+            color: white;
+            text-align: center;
+            padding: 2.5rem 0;
+            margin-top: 3.5rem;
+            border-radius: 12px;
+            box-shadow: var(--card-shadow);
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .feature-list, .impact-grid, .studies-grid, 
+            .videos-grid, .viz-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .viz-metrics {
+                flex-direction: column;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            h2 {
+                font-size: 1.8rem;
+            }
+            
+            section {
+                padding: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Hydroponic Research & Innovation</h1>
+            <p>Advancing sustainable agriculture through technology and community engagement</p>
+        </header>
+
+        <section id="research">
+            <h2>Research Overview</h2>
+            
+            <div class="card">
+                <h3>Scope</h3>
+                <p>Explores environmental factors, urban farming benefits, and hydroponic potential in food security.</p>
+                <p>Research covers:</p>
+                <ul>
+                    <li>Soil erosion and land degradation</li>
+                    <li>Air quality improvement</li>
+                    <li>Economic viability of hydroponic and vertical farming</li>
+                    <li>Educational benefits for youth</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Key Questions</h3>
+                <ul>
+                    <li>How effective is hydroponics in crop production?</li>
+                    <li>What are the environmental impacts vs traditional gardening?</li>
+                    <li>What impact does involvement in hydroponic community gardening have on youth education and career interests in agriculture and sustainability?</li>
+                    <li>What are the environmental impacts of implementing hydroponic systems in community gardens compared to traditional gardening methods?</li>
+                    <li>What are the long-term effects of hydroponic farming on soil enrichment and landscape rehabilitation?</li>
+                    <li>Which are the most suitable crops for the hydroponic technique?</li>
+                </ul>
+            </div>
+
+            <h3>Research Findings</h3>
+            
+            <div class="feature-list">
+                <div class="feature-item">
+                    <i class="fas fa-seedling"></i>
+                    <h4>Effectiveness in Crop Production</h4>
+                    <p>Hydroponic systems can produce 2–10 times higher yields per square meter compared to traditional soil farming. Crops grow faster due to optimized nutrient delivery and controlled environmental conditions.</p>
+                </div>
+                
+                <div class="feature-item">
+                    <i class="fas fa-apple-alt"></i>
+                    <h4>Nutritional Comparison</h4>
+                    <p>Studies show hydroponic crops have comparable or slightly higher nutrient content, including vitamins and minerals. Controlled nutrient delivery allows optimization for specific nutritional goals.</p>
+                </div>
+                
+                <div class="feature-item">
+                    <i class="fas fa-globe-americas"></i>
+                    <h4>Environmental Impact</h4>
+                    <ul>
+                        <li>Uses up to 90% less water via recirculating systems</li>
+                        <li>Reduces land use, preventing deforestation</li>
+                        <li>Minimizes transportation emissions by enabling urban/local production</li>
+                        <li>Reduces soil erosion and pollution</li>
+                    </ul>
+                </div>
+                
+                <div class="feature-item">
+                    <i class="fas fa-wind"></i>
+                    <h4>Air Quality Improvement</h4>
+                    <p>By introducing dense greenery into urban or barren areas, hydroponic farms:</p>
+                    <ul>
+                        <li>Increase oxygen production</li>
+                        <li>Trap dust particles</li>
+                        <li>Reduce heat island effects through vertical greenery</li>
+                    </ul>
+                </div>
+                
+                <div class="feature-item">
+                    <i class="fas fa-leaf"></i>
+                    <h4>Suitable Crops</h4>
+                    <p>Ideal crops include:</p>
+                    <ul>
+                        <li>Leafy greens: Lettuce, spinach, kale</li>
+                        <li>Herbs: Basil, mint</li>
+                        <li>Small fruits: Strawberries (in advanced systems)</li>
+                    </ul>
+                </div>
+                
+                <div class="feature-item">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h4>Youth Education Impact</h4>
+                    <p>Hands-on involvement in hydroponics:</p>
+                    <ul>
+                        <li>Increases interest in STEM and agricultural careers</li>
+                        <li>Provides experience with AI, sensors, and sustainable technology</li>
+                        <li>Encourages entrepreneurship and community leadership</li>
+                    </ul>
+                </div>
+                
+                <div class="feature-item">
+                    <i class="fas fa-money-bill-wave"></i>
+                    <h4>Cost Effectiveness</h4>
+                    <ul>
+                        <li>Initial setup cost: R750 – R1,500</li>
+                        <li>Ongoing costs: R50 – R100/month for nutrients and seeds</li>
+                        <li>Savings on leafy greens alone can reach R900+ in 6 months</li>
+                    </ul>
+                </div>
+                
+                <div class="feature-item">
+                    <i class="fas fa-cloud-sun"></i>
+                    <h4>Climate Resilience</h4>
+                    <ul>
+                        <li>Provides reliable crop production despite drought or poor soil</li>
+                        <li>Reduces dependency on external food supply chains</li>
+                        <li>Supports urban green spaces, improving microclimates and air quality</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h4>Case Studies</h4>
+            <div class="case-study">
+                <i class="fab fa-medium"></i>
+                <div>
+                    <p><strong>Medium</strong></p>
+                    <a href="https://medium.com/@agriculturalpbg/environmental-benefits-of-vertical-farmingcompared-to-traditional-agriculture-18e85678f26d">
+                        Environmental Benefits of Vertical Farming Compared to Traditional Agriculture
+                    </a>
+                </div>
+            </div>
+            
+            <div class="case-study">
+                <i class="fas fa-newspaper"></i>
+                <div>
+                    <p><strong>The Guardian</strong></p>
+                    <a href="https://www.theguardian.com/global-development/2024/feb/05/palestinian-refugees-jerash-camp-jordan-hydroponic-horticulture">
+                        Palestinian Refugees in Jordan Turn to Hydroponic Horticulture
+                    </a>
+                </div>
+            </div>
+            
+            <div class="case-study">
+                <i class="fas fa-globe"></i>
+                <div>
+                    <p><strong>Green.ORG</strong></p>
+                    <a href="https://green.org/2024/01/30/what-is-a-vertical-garden/">
+                        What is a Vertical Garden?
+                    </a>
+                </div>
+            </div>
+            
+            <div class="case-study">
+                <i class="fas fa-seedling"></i>
+                <div>
+                    <p><strong>Planta Greenhouse</strong></p>
+                    <a href="https://plantagreenhouses.com/blogs/learn/how-vertical-hydroponic-farming-can-maximize-your-greenhouse-yield">
+                        How Vertical Hydroponic Farming Can Maximize Your Greenhouse Yield
+                    </a>
+                </div>
+            </div>
+            
+            <div class="case-study">
+                <i class="fas fa-school"></i>
+                <div>
+                    <p><strong>Local School Garden Projects</strong></p>
+                    <a href="https://extension.usu.edu/utah4h/research/creating-sustainable-school-and-home-gardens-vertical-gardening.pdf">
+                        Creating Sustainable School and Home Gardens: Vertical Gardening
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="research-studies section">
+            <div class="container">
+                <h2 class="studies-title">Key Research Studies</h2>
+                <div class="studies-grid">
+                    <div class="study-card">
+                        <div class="study-header">
+                            <h3 class="study-title">Hydroponic Yield Efficiency</h3>
+                            <p class="study-source">Agricultural Research<br>Source: Journal of Sustainable Agriculture</p>
+                        </div>
+                        <div class="study-image"></div>
+                        <div class="study-content">
+                            <p class="study-description">
+                                Research demonstrates that hydroponic systems produce 2-10 times higher yields per square meter compared to traditional soil farming, with significantly faster growth cycles.
+                            </p>
+                            <p>Key Findings:</p>
+                            <ul class="study-findings">
+                                <li>Up to 10x higher yield density</li>
+                                <li>30-50% faster growth cycles</li>
+                                <li>Year-round production capability</li>
+                                <li>95% reduction in water usage</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="study-card">
+                        <div class="study-header">
+                            <h3 class="study-title">Economic Viability of Urban Hydroponics</h3>
+                            <p class="study-source">Economic Analysis<br>Source: Urban Agriculture Economics Review</p>
+                        </div>
+                        <div class="study-image"></div>
+                        <div class="study-content">
+                            <p class="study-description">
+                                Economic analysis reveals that urban hydroponic farms can achieve profitability within 18-24 months, with significant community economic benefits and job creation.
+                            </p>
+                            <p>Key Findings:</p>
+                            <ul class="study-findings">
+                                <li>72% lower transportation costs</li>
+                                <li>45% higher profit margins for leafy greens</li>
+                                <li>3.8x more jobs per square meter than traditional farming</li>
+                                <li>18-month average ROI period</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="study-card">
+                        <div class="study-header">
+                            <h3 class="study-title">Educational Impact of Hydroponics in Schools</h3>
+                            <p class="study-source">Educational Research<br>Source: Journal of STEM Education</p>
+                        </div>
+                        <div class="study-image"></div>
+                        <div class="study-content">
+                            <p class="study-description">
+                                Study shows that implementing hydroponic systems in schools increases student engagement in STEM subjects by 68% and improves understanding of sustainability concepts.
+                            </p>
+                            <p>Key Findings:</p>
+                            <ul class="study-findings">
+                                <li>68% increase in STEM engagement</li>
+                                <li>42% improvement in environmental science test scores</li>
+                                <li>55% of students expressed new interest in agricultural careers</li>
+                                <li>78% of teachers reported increased student participation</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="videos section">
+            <div class="container">
+                <h2 class="videos-title">Educational Videos</h2>
+                <div class="videos-grid">
+                    <div class="video-card">
+                        <h3 class="video-title">Hydroponic Farming Success Stories</h3>
+                        <p class="video-description">Documentary showcasing innovative hydroponic farms in urban environments and their community impact</p>
+                        <div class="video-placeholder"></div>
+                    </div>
+                    <div class="video-card">
+                        <h3 class="video-title">Building a Sustainable Hydroponic System</h3>
+                        <p class="video-description">Step-by-step guide to creating an affordable hydroponic garden for home or community use</p>
+                        <div class="video-placeholder"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="data-viz section">
+            <div class="container">
+                <h2 class="viz-title">Research Data Visualization</h2>
+                <div class="viz-grid">
+                    <div class="viz-card">
+                        <h3 class="viz-card-title">Yield Improvement</h3>
+                        <div class="viz-metrics">
+                            <div class="viz-metric">
+                                <p class="viz-label">Crop Yield Increase</p>
+                                <p class="viz-value">2-10x</p>
+                                <svg class="viz-icon" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/>
+                                </svg>
+                            </div>
+                            <div class="viz-metric">
+                                <p class="viz-label">Water Savings</p>
+                                <p class="viz-value">90%</p>
+                                <svg class="viz-icon" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="viz-card">
+                        <h3 class="viz-card-title">Economic Impact</h3>
+                        <div class="viz-metrics">
+                            <div class="viz-metric">
+                                <p class="viz-label">ROI Period</p>
+                                <p class="viz-value">18mo</p>
+                                <svg class="viz-icon" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/>
+                                </svg>
+                            </div>
+                            <div class="viz-metric">
+                                <p class="viz-label">Job Creation</p>
+                                <p class="viz-value">3.8x</p>
+                                <svg class="viz-icon" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="device">
+            <h2>Innovation: Smart Hydroponic Monitor</h2>
+            <p class="highlight">Reduces crop failure and improves yield; perfect for education and tech-skills development.</p>
+
+            <h3>Device Features</h3>
+            <div class="feature-list">
+                <div class="feature-item">
+                    <i class="fas fa-chart-line"></i>
+                    <h4>Real-time Monitoring</h4>
+                    <p>Monitors plant growth in real-time and tracks water levels, pH, and light exposure.</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-brain"></i>
+                    <h4>AI-Driven Alerts</h4>
+                    <p>AI-driven alerts for nutrient balance and water cycles with non-destructive and efficient operation.</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-solar-panel"></i>
+                    <h4>Sustainable Design</h4>
+                    <p>Solar-powered for off-grid sustainability and reduced environmental impact.</p>
+                </div>
+            </div>
+
+            <h4>Automated Trimming Device (In Development)</h4>
+            <ul>
+                <li>Monitors overgrown leaves and stems</li>
+                <li>Automatically trims excess growth to maximize yield</li>
+                <li>Prevents crop damage while reducing labor</li>
+            </ul>
+        </section>
+
+        <section id="impact">
+            <h2>Sustainability and Community Impact</h2>
+            
+            <div class="impact-grid">
+                <div class="impact-card">
+                    <h4><i class="fas fa-leaf"></i> Environmental Benefits</h4>
+                    <ul>
+                        <li><strong>Reduces Carbon Emission:</strong> By producing food locally, hydroponics eliminates long-distance transportation</li>
+                        <li><strong>Water Conservation:</strong> Uses up to 90% less water through recirculating systems</li>
+                        <li><strong>Less Land Use:</strong> Requires significantly less land, reducing deforestation</li>
+                        <li><strong>Land Preservation:</strong> Allows food production in urban areas and unused spaces</li>
+                        <li><strong>Soil & Air Restoration:</strong> Improves air quality and reduces urban heat island effects</li>
+                        <li><strong>Year-Round Harvests:</strong> Resilient to climate shocks, ensuring stable production</li>
+                    </ul>
+                </div>
+                
+                <div class="impact-card">
+                    <h4><i class="fas fa-chart-line"></i> Economic Impact</h4>
+                    <ul>
+                        <li><strong>Local Economies:</strong> Supports small businesses and tech-driven startups</li>
+                        <li><strong>Job Creation:</strong> Generates employment in farm setup, maintenance, and data analytics</li>
+                        <li><strong>Tech Innovation:</strong> Promotes growth in agri-tech industries</li>
+                    </ul>
+                </div>
+                
+                <div class="impact-card">
+                    <h4><i class="fas fa-users"></i> Social & Community Benefits</h4>
+                    <ul>
+                        <li><strong>Community Empowerment:</strong> Engages communities through workshops and initiatives</li>
+                        <li><strong>Resilient Communities:</strong> Reduces dependency on imports and long supply chains</li>
+                        <li><strong>Educational Opportunities:</strong> Provides hands-on learning in science and sustainability</li>
+                        <li><strong>Food Security:</strong> Brings fresh produce closer to underserved communities</li>
+                        <li><strong>Gender Inclusion:</strong> Women and youth gain financial independence</li>
+                    </ul>
+                </div>
+                
+                <div class="impact-card">
+                    <h4><i class="fas fa-graduation-cap"></i> Educational Benefits</h4>
+                    <ul>
+                        <li><strong>STEM Learning:</strong> Teaches biology, chemistry, and environmental science</li>
+                        <li><strong>Tech-Skills Training:</strong> Students learn about IoT sensors, AI, and data analytics</li>
+                        <li><strong>Career Development:</strong> Inspires interest in sustainable agriculture and innovation</li>
+                        <li><strong>Hands-On Projects:</strong> Ideal for science fairs and research projects</li>
+                        <li><strong>AR/VR Opportunities:</strong> Future immersive learning tools for sustainability</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p class="footer-text">© 2025 Cyber Shield | Hydroponic Innovation for a Sustainable Future</p>
+        </div>
+    </footer>
+</body>
+</html>

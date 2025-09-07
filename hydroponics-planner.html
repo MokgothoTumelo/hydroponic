@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hydroponics Planner - Virtual Farming</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+    <script src="calculator.js" defer></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2L2 7v10l10 5 10-5V7l-10-5zm0 2.24L18.63 7 12 9.76 5.37 7 12 4.24zM4 8.76l8 4.8 8-4.8v7.48l-8 4.8-8-4.8V8.76z"/>
+                </svg>
+                <span class="logo-text">Virtual Farming</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="research.html" class="nav-link">Research </a></li>
+                <li><a href="recommendations.html" class="nav-link">Recommendations</a></li>
+                <li><a href="hydroponics-planner.html" class="nav-link">Hydroponics Planner</a></li>
+                <li><a href="about.html" class="nav-link">About Us</a></li>
+            </ul>
+            <button class="mobile-menu-btn" id="mobile-menu-btn"><span>☰</span></button>
+        </div>
+        <div class="mobile-menu" id="mobile-menu">
+            <ul class="mobile-nav-links">
+                <li><a href="index.html" class="mobile-nav-link">Home</a></li>
+                <li><a href="research.html" class="mobile-nav-link">Research </a></li>
+                <li><a href="recommendations.html" class="mobile-nav-link">Recommendations</a></li>
+                <li><a href="hydroponics-planner.html" class="mobile-nav-link">Hydroponics Planner</a></li>
+                <li><a href="about.html" class="mobile-nav-link">About Us</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <section class="page-header section">
+            <div class="container">
+                <h1 class="page-title">Hydroponics Planner</h1>
+                <p class="page-description">
+                    Use this interactive tool to plan your hydroponic space, estimate plant numbers, irrigation needs, and expected yield.
+                </p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <h2 class="text-2xl font-bold mb-4">Calculate Your Plan</h2>
+                <form class="calculator-form">
+                    <div class="form-group">
+                        <label for="garden-length" class="form-label">Length of space (m):</label>
+                        <input type="number" id="garden-length" class="form-input" placeholder="e.g., 4">
+                    </div>
+                    <div class="form-group">
+                        <label for="garden-width" class="form-label">Width of space (m):</label>
+                        <input type="number" id="garden-width" class="form-input" placeholder="e.g., 2">
+                    </div>
+                    <div class="form-group">
+                        <label for="plant-type" class="form-label">Crop Type:</label>
+                        <select id="plant-type" class="form-input">
+                            <option value="">Select a crop</option>
+                            <option value="tomato">Tomato</option>
+                            <option value="lettuce">Lettuce</option>
+                            <option value="pepper">Bell Pepper</option>
+                        </select>
+                    </div>
+                    <div class="button-group flex">
+                        <button type="button" id="calculate-btn" class="calculate-btn">Generate Plan</button>
+                        <button type="button" id="reset-btn" class="reset-btn">Reset</button>
+                    </div>
+                </form>
+
+                <div class="results-container hidden" id="results-container">
+                    <div class="results-grid">
+                        <div class="result-card">
+                            <h3 class="result-title">Total Area</h3>
+                            <p class="result-value" id="area-value"></p>
+                            <p class="result-label">m²</p>
+                        </div>
+                        <div class="result-card">
+                            <h3 class="result-title">Number of Plants</h3>
+                            <p class="result-value" id="plants-value"></p>
+                            <p class="result-label" id="plants-type">Plants</p>
+                        </div>
+                        <div class="result-card">
+                            <h3 class="result-title">Irrigation Plan</h3>
+                            <p class="result-label" id="irrigation-plan"></p>
+                        </div>
+                        <div class="result-card">
+                            <h3 class="result-title">Estimated Yield</h3>
+                            <p class="result-value" id="total-fruits"></p>
+                            <p class="result-label">fruits</p>
+                            <p class="result-value" id="total-yield"></p>
+                            <p class="result-label">kg</p>
+                        </div>
+                        <div class="result-card">
+                            <h3 class="result-title">Weekly Irrigation Schedule</h3>
+                            <div class="result-label" id="weekly-schedule"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="no-results" id="no-results">
+                    No results yet. Enter your dimensions and select a crop to generate a plan.
+                </div>
+            </div>
+        </section>
+    </main>
+
+    
+    <footer class="footer">
+        <div class="container">
+            <p class="footer-text">© 2025 Cyber Shield | Hydroponic Innovation for a Sustainable Future</p>
+        </div>
+    </footer>
+
+    <script>
+        // Crop configuration: spacing, water per plant per day, avg fruit weight
+const cropData = {
+  tomato: { spacing: 0.5, waterPerPlant: 2, avgFruitWeight: 0.15 },
+  lettuce: { spacing: 0.1, waterPerPlant: 0.5, avgFruitWeight: 0.25 }, // Note: Lettuce yield might be per head, not fruit
+  pepper: { spacing: 0.4, waterPerPlant: 1.5, avgFruitWeight: 0.12 }
+};
+
+// General irrigation advice per crop
+const generalAdvice = {
+  tomato: "Water consistently and keep the nutrient solution aerated.",
+  lettuce: "Maintain constant moisture; nutrient solution should circulate gently.",
+  pepper: "Keep roots moist and ensure oxygenation in solution."
+};
+
+// Weekly irrigation schedule (simple: 1 session per day)
+function generateIrrigationSchedule(waterPerPlant, numPlants) {
+  const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+  return days.map(day => `${day}: 1 session, total ${(waterPerPlant * numPlants).toFixed(2)} L`);
+}
+
+// Main function
+function calculatePlan() {
+  const length = parseFloat(document.getElementById('garden-length').value);
+  const width = parseFloat(document.getElementById('garden-width').value);
+  const crop = document.getElementById('plant-type').value;
+
+  if (isNaN(length) || isNaN(width) || !crop) {
+    alert('Please enter valid dimensions and select a crop.');
+    return;
+  }
+
+  const area = length * width;
+  const cropInfo = cropData[crop];
+  const numPlants = Math.floor(area / cropInfo.spacing);
+
+  const irrigationPlanText = `Use ${cropInfo.waterPerPlant} liters of nutrient solution per plant per day. ${generalAdvice[crop]}`;
+  const weeklySchedule = generateIrrigationSchedule(cropInfo.waterPerPlant, numPlants);
+
+  const fruitsPerPlant = crop === 'lettuce' ? 1 : 12; // Lettuce: 1 head per plant; others: 12 fruits
+  const totalFruits = numPlants * fruitsPerPlant;
+  const totalYieldKg = totalFruits * cropInfo.avgFruitWeight;
+
+  // Update results in the HTML structure
+  document.getElementById('area-value').textContent = area.toFixed(2);
+  document.getElementById('plants-value').textContent = numPlants;
+  document.getElementById('plants-type').textContent = `${crop.charAt(0).toUpperCase() + crop.slice(1)} Plants`;
+  document.getElementById('irrigation-plan').textContent = irrigationPlanText;
+  document.getElementById('total-fruits').textContent = totalFruits;
+  document.getElementById('total-yield').textContent = totalYieldKg.toFixed(2);
+  document.getElementById('weekly-schedule').innerHTML = `
+    <ul>
+      ${weeklySchedule.map(day => `<li>${day}</li>`).join('')}
+    </ul>
+  `;
+
+  // Show results and hide "no results" message
+  document.getElementById('results-container').classList.remove('hidden');
+  document.getElementById('no-results').classList.add('hidden');
+}
+
+// Reset function
+function resetPlan() {
+  document.querySelector('.calculator-form').reset();
+  document.getElementById('results-container').classList.add('hidden');
+  document.getElementById('no-results').classList.remove('hidden');
+}
+
+// Attach event listeners
+document.addEventListener('DOMContentLoaded', function () {
+  document.getElementById('calculate-btn').addEventListener('click', calculatePlan);
+  document.getElementById('reset-btn').addEventListener('click', resetPlan);
+});
+    </script>
+</body>
+</html>
